@@ -19,6 +19,9 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+    # O historico de migracoes fica sempre no schema "bella". Sem isto, num banco novo ele era gravado em "public" na
+    # primeira partida e, como "bella" passa a existir, a segunda partida nao o achava e o backend nao subia mais.
+    schemas: bella
 
 server:
   port: ${SERVER_PORT:8080}
